@@ -1,16 +1,13 @@
-# Node Base Image
-FROM node:12.2.0-alpine
+FROM node:12-alpine
 
-#Working Directry
-WORKDIR /node
+WORKDIR /myapp
 
-#Copy the Code
 COPY . .
 
-#Install the dependecies
 RUN npm install
-RUN npm run test
+
+RUN npm test
+
 EXPOSE 8000
 
-#Run the code
-CMD ["node","app.js"]
+CMD ["node", "app.js"]
